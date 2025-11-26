@@ -1,0 +1,41 @@
+<div class="user-form">
+  <%= form_with(model: user, local: true) do |form| %>
+    <% if user.errors.any? %>
+      <div class="alert alert-danger">
+        <h2><%= pluralize(user.errors.count, "lỗi") %> xảy ra:</h2>
+        <ul>
+          <% user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :name, "Tên" %>
+      <%= form.text_field :name, required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :birth_date, "Ngày sinh" %>
+      <%= form.date_field :birth_date %>
+    </div>
+
+    <div class="field">
+      <%= form.label :address, "Địa chỉ" %>
+      <%= form.text_field :address %>
+    </div>
+
+    <div class="field">
+      <%= form.label :phone, "Số điện thoại" %>
+      <%= form.telephone_field :phone %>
+    </div>
+
+    <div class="actions">
+      <%= form.submit %>
+      <%= link_to "Quay lại", users_path, class: "btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
+
