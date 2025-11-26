@@ -11,6 +11,17 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.0].define(version: 2025_11_26_121110) do
+  create_table "employees", force: :cascade do |t|
+    t.string "name", null: false
+    t.date "birth_date"
+    t.string "address"
+    t.string "phone"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["birth_date"], name: "index_employees_on_birth_date"
+    t.index ["name"], name: "index_employees_on_name"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "name", null: false
     t.date "birth_date"
